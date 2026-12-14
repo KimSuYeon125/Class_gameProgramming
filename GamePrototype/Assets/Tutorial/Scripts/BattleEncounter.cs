@@ -497,10 +497,10 @@ namespace GamePrototype.Tutorial
             }
             battleSpeechText.text = line;
             float textWidth = 600f;
-            var textSettings = battleSpeechText.GetGenerationSettings(new Vector2(textWidth, 1000f));
-            float preferredHeight = battleSpeechText.cachedTextGeneratorForLayout.GetPreferredHeight(line, textSettings);
-            float estimatedHeight = Mathf.Ceil(line.Length / 26f) * 31f + 8f;
-            float textHeight = Mathf.Clamp(Mathf.Max(preferredHeight, estimatedHeight), 48f, 240f);
+            int explicitLines = line.Split('\n').Length;
+            int wrappedLines = Mathf.Max(1, Mathf.CeilToInt(line.Length / 26f));
+            float estimatedHeight = Mathf.Max(explicitLines, wrappedLines) * 31f + 8f;
+            float textHeight = Mathf.Clamp(estimatedHeight, 48f, 240f);
             float cardHeight = textHeight + 38f;
             var cardRect = (RectTransform)battleSpeech.transform;
             cardRect.sizeDelta = new Vector2(660f, cardHeight);
