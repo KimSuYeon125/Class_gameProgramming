@@ -63,3 +63,8 @@ Thumbs.db
 .vs/
 .idea/
 .vscode/
+
+# Temporary / distributed course material files
+GamePrototype/_receive_image_raw.py
+GamePrototype/Docs/기말 프로젝트 안내-20261214/
+GamePrototype/Docs/기말 프로젝트 안내-20261214.zip

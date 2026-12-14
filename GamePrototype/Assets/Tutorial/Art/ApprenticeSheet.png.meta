@@ -1,0 +1,462 @@
+fileFormatVersion: 2
+guid: f68bccd2d4a221b4a882bd691c7dc19b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6186634434294950383
+    second: ApprenticeSheet_0
+  - first:
+      213: -3888580131589425347
+    second: ApprenticeSheet_1
+  - first:
+      213: -2973362447773540725
+    second: ApprenticeSheet_2
+  - first:
+      213: -9192149646931371597
+    second: ApprenticeSheet_3
+  - first:
+      213: 6909195562324594474
+    second: ApprenticeSheet_4
+  - first:
+      213: 9220468465061386795
+    second: ApprenticeSheet_5
+  - first:
+      213: 2868397400169072135
+    second: ApprenticeSheet_6
+  - first:
+      213: 1882109727543005720
+    second: ApprenticeSheet_7
+  - first:
+      213: 6615480252694873424
+    second: ApprenticeSheet_8
+  - first:
+      213: 6972455124487341973
+    second: ApprenticeSheet_9
+  - first:
+      213: -1056796351737366466
+    second: ApprenticeSheet_10
+  - first:
+      213: -5478780955613707607
+    second: ApprenticeSheet_11
+  - first:
+      213: 795064829672737804
+    second: ApprenticeSheet_12
+  - first:
+      213: 6484205486754176130
+    second: ApprenticeSheet_13
+  - first:
+      213: -2940595676500265363
+    second: ApprenticeSheet_14
+  - first:
+      213: -451200662329072893
+    second: ApprenticeSheet_15
+  - first:
+      213: 721200569650732796
+    second: ApprenticeSheet_16
+  - first:
+      213: 3010161525621061996
+    second: ApprenticeSheet_17
+  - first:
+      213: 7236332248029460965
+    second: ApprenticeSheet_18
+  - first:
+      213: -7937162165675487006
+    second: ApprenticeSheet_19
+  - first:
+      213: -2033899651736684403
+    second: ApprenticeSheet_20
+  - first:
+      213: 6587130273679761082
+    second: ApprenticeSheet_21
+  - first:
+      213: -7952592192574791300
+    second: ApprenticeSheet_22
+  - first:
+      213: -4482877222006569267
+    second: ApprenticeSheet_23
+  - first:
+      213: -791290108304200373
+    second: ApprenticeSheet_24
+  - first:
+      213: -6896304515015859137
+    second: ApprenticeSheet_25
+  - first:
+      213: -3074012596686524231
+    second: ApprenticeSheet_26
+  - first:
+      213: 3231756448322991626
+    second: ApprenticeSheet_27
+  - first:
+      213: 5973140582359463829
+    second: ApprenticeSheet_28
+  - first:
+      213: 1999283151045766696
+    second: ApprenticeSheet_29
+  - first:
+      213: -7183723015423209717
+    second: ApprenticeSheet_30
+  - first:
+      213: -4012074307452549037
+    second: ApprenticeSheet_31
+  - first:
+      213: -153301882550181275
+    second: ApprenticeSheet_32
+  - first:
+      213: -8745833922717919296
+    second: ApprenticeSheet_33
+  - first:
+      213: -9129529003960735041
+    second: ApprenticeSheet_34
+  - first:
+      213: -1045706904879642083
+    second: ApprenticeSheet_35
+  - first:
+      213: 2305756939365852369
+    second: ApprenticeSheet_36
+  - first:
+      213: -6023342711537055666
+    second: ApprenticeSheet_37
+  - first:
+      213: 3864305641568937674
+    second: ApprenticeSheet_38
+  - first:
+      213: -7706400032817548570
+    second: ApprenticeSheet_39
+  - first:
+      213: 1893926078065192396
+    second: ApprenticeSheet_40
+  - first:
+      213: 7877622003630041843
+    second: ApprenticeSheet_41
+  - first:
+      213: 5116905660533479730
+    second: ApprenticeSheet_42
+  - first:
+      213: -3756200911884132198
+    second: ApprenticeSheet_43
+  - first:
+      213: 4094743974595036161
+    second: Idle
+  - first:
+      213: 431968376647777852
+    second: Walk0
+  - first:
+      213: -1066399954866494358
+    second: Walk1
+  - first:
+      213: 5272131584135667529
+    second: Walk2
+  - first:
+      213: -5618028305968278626
+    second: Walk3
+  - first:
+      213: 8854014849159954525
+    second: Portrait
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Idle
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 539
+        width: 188
+        height: 461
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10488e333f373d830800000000000000
+      internalID: 4094743974595036161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk0
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 548
+        width: 218
+        height: 426
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3efa4c23f8aef500800000000000000
+      internalID: 431968376647777852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk1
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 547
+        width: 213
+        height: 427
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64a0bd14e26331f0800000000000000
+      internalID: -1066399954866494358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk2
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 35
+        width: 249
+        height: 436
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f16892ebf5a2940800000000000000
+      internalID: 5272131584135667529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Walk3
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 35
+        width: 201
+        height: 437
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93dba47501c802b0800000000000000
+      internalID: -5618028305968278626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portrait
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 39
+        width: 306
+        height: 412
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5086304897cfda70800000000000000
+      internalID: 8854014849159954525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ApprenticeSheet_0: 6186634434294950383
+      ApprenticeSheet_1: -3888580131589425347
+      ApprenticeSheet_10: -1056796351737366466
+      ApprenticeSheet_11: -5478780955613707607
+      ApprenticeSheet_12: 795064829672737804
+      ApprenticeSheet_13: 6484205486754176130
+      ApprenticeSheet_14: -2940595676500265363
+      ApprenticeSheet_15: -451200662329072893
+      ApprenticeSheet_16: 721200569650732796
+      ApprenticeSheet_17: 3010161525621061996
+      ApprenticeSheet_18: 7236332248029460965
+      ApprenticeSheet_19: -7937162165675487006
+      ApprenticeSheet_2: -2973362447773540725
+      ApprenticeSheet_20: -2033899651736684403
+      ApprenticeSheet_21: 6587130273679761082
+      ApprenticeSheet_22: -7952592192574791300
+      ApprenticeSheet_23: -4482877222006569267
+      ApprenticeSheet_24: -791290108304200373
+      ApprenticeSheet_25: -6896304515015859137
+      ApprenticeSheet_26: -3074012596686524231
+      ApprenticeSheet_27: 3231756448322991626
+      ApprenticeSheet_28: 5973140582359463829
+      ApprenticeSheet_29: 1999283151045766696
+      ApprenticeSheet_3: -9192149646931371597
+      ApprenticeSheet_30: -7183723015423209717
+      ApprenticeSheet_31: -4012074307452549037
+      ApprenticeSheet_32: -153301882550181275
+      ApprenticeSheet_33: -8745833922717919296
+      ApprenticeSheet_34: -9129529003960735041
+      ApprenticeSheet_35: -1045706904879642083
+      ApprenticeSheet_36: 2305756939365852369
+      ApprenticeSheet_37: -6023342711537055666
+      ApprenticeSheet_38: 3864305641568937674
+      ApprenticeSheet_39: -7706400032817548570
+      ApprenticeSheet_4: 6909195562324594474
+      ApprenticeSheet_40: 1893926078065192396
+      ApprenticeSheet_41: 7877622003630041843
+      ApprenticeSheet_42: 5116905660533479730
+      ApprenticeSheet_43: -3756200911884132198
+      ApprenticeSheet_5: 9220468465061386795
+      ApprenticeSheet_6: 2868397400169072135
+      ApprenticeSheet_7: 1882109727543005720
+      ApprenticeSheet_8: 6615480252694873424
+      ApprenticeSheet_9: 6972455124487341973
+      Idle: 4094743974595036161
+      Portrait: 8854014849159954525
+      Walk0: 431968376647777852
+      Walk1: -1066399954866494358
+      Walk2: 5272131584135667529
+      Walk3: -5618028305968278626
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

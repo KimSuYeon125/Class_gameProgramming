@@ -1,0 +1,77 @@
+===================================================
+  시안 4 - 수채화 / 손그림 스타일
+  사용 추천 툴: Bing Image Creator / Adobe Firefly / Midjourney
+===================================================
+
+[ 공통 안내 ]
+  ※ 배경 이미지 2장(이미지1, 이미지5)은 구도를 서로 다르게 생성할 것
+    (예: 실내 아늑한 공간 vs 탁 트인 하늘, 분위기·원근감 다르게 등 자유롭게 변형)
+
+[ 공통 스타일 키워드 (모든 프롬프트 끝에 추가 권장) ]
+  soft watercolor illustration, hand-drawn sketch, pencil linework,
+  storybook art style, gentle brush strokes, warm cozy palette,
+  2D game art, indie game illustration, lightweight
+
+---
+
+■ 이미지 1 - 배경_마법도서관.png
+  저장 파일명: 배경_마법도서관.png
+
+  [프롬프트]
+  soft watercolor hand-drawn magical library room background,
+  tall wooden bookshelves filled with colorful books,
+  floating candles with soft warm glow, small wooden desk with open book,
+  arched window showing moonlight and stars outside,
+  warm amber and soft purple watercolor washes, cozy storybook illustration,
+  2D horizontal game background, gentle brush strokes
+
+---
+
+■ 이미지 2 - 캐릭터_마법사.png
+  저장 파일명: 캐릭터_마법사.png
+
+  [프롬프트]
+  soft watercolor hand-drawn young wizard mage character,
+  pointed hat, simple flowing robe, holding a small glowing wand,
+  gentle pencil sketch outlines, soft pastel colors, friendly expression,
+  full body, transparent background, storybook illustration style,
+  simple watercolor washes, not overly detailed
+
+---
+
+■ 이미지 3 - 몹_유령.png
+  저장 파일명: 몹_유령.png
+
+  [프롬프트]
+  cute watercolor hand-drawn ghost spirit monster,
+  soft wispy translucent body shape, soft blue and white watercolor,
+  simple dot eyes and small friendly mouth, glowing aura,
+  transparent background, storybook illustration style,
+  gentle brush strokes, soft and not scary
+
+---
+
+■ 이미지 4 - UI_힌트창.png
+  저장 파일명: UI_힌트창.png
+
+  [프롬프트]
+  watercolor hand-drawn hint dialogue box UI for 2D RPG game,
+  parchment-style panel with soft torn paper edges,
+  warm beige watercolor wash background, small hand-drawn candle icon,
+  text area with pencil sketch border, soft and cozy fantasy UI style,
+  storybook illustration aesthetic
+
+---
+
+■ 이미지 5 - 배경_하늘정원.png
+  저장 파일명: 배경_하늘정원.png
+
+  [프롬프트]
+  soft watercolor hand-drawn sky garden or rooftop platform background,
+  open blue sky with fluffy white clouds, floating stone platforms,
+  small colorful flowers and green vines growing on platforms,
+  bright airy atmosphere, horizontal 2D game background layout,
+  completely different from dungeon interior, cheerful and light,
+  soft watercolor sky gradient, storybook illustration style
+
+===================================================
