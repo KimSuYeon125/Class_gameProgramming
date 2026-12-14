@@ -89,6 +89,7 @@ namespace GamePrototype.Tutorial
             if (inputModule != null && inputModule.actionsAsset == null) inputModule.AssignDefaultActions();
             phase = Phase.Opening;
             ConfigureExploration();
+            StyleVisualNovelDialogue();
             PlaceTeacher();
             BuildInventory();
             var backIdleTexture = Resources.Load<Texture2D>("ApprenticeBackIdle");
@@ -124,6 +125,18 @@ namespace GamePrototype.Tutorial
             {
                 if (titleSettings != null && titleSettings.gameObject.activeSelf &&
                     keyboard != null && keyboard.escapeKey.wasPressedThisFrame) CloseTitleSettings();
+                return;
+            }
+            if (gameplaySettings != null && gameplaySettings.gameObject.activeSelf)
+            {
+                if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) CloseGameplaySettings();
+                return;
+            }
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame &&
+                openingIntro == null && namePrompt == null && !talking && !transitioning &&
+                (inventoryPanel == null || !inventoryPanel.activeSelf))
+            {
+                ShowGameplaySettings();
                 return;
             }
             if (openingIntro != null)
@@ -624,30 +637,19 @@ namespace GamePrototype.Tutorial
             var top = Panel("Header",root,new Vector2(0,477),new Vector2(1800,80),new Color(.10f,.13f,.20f,.90f));
             Label("Chapter",top,"프롤로그  ·  마법 도서관",new Vector2(-600,0),new Vector2(530,65),28,new Color(.94f,.84f,.64f));
             objectiveText = Label("Objective",top,"스승과 대화하기",new Vector2(280,0),new Vector2(1040,65),25,Color.white);
-            var controls = Panel("Controls",root,new Vector2(-430,-510),new Vector2(1000,42),new Color(.10f,.13f,.20f,.85f));
+            var controls = Panel("Controls",root,new Vector2(-430,-440),new Vector2(1000,42),new Color(.10f,.13f,.20f,.85f));
             Label("Controls text",controls,"방향키 이동  ·  Shift + ← → 달리기  ·  F 조사  ·  I 가방  ·  SPACE / 클릭 대화",Vector2.zero,new Vector2(980,38),20,Color.white);
             interactionText = Label("Interaction prompt",root,"[F] 조사하기",new Vector2(0,-180),new Vector2(750,64),30,Color.white);
             interactionText.GetComponent<Outline>().effectColor = new Color(0,0,0,.9f);
             interactionText.gameObject.SetActive(false);
-            leftPortrait = Picture("Dialogue apprentice",root,apprenticePortrait,new Vector2(-625,-248),new Vector2(368,465),true);
-            rightPortrait = Picture("Dialogue teacher",root,teacherPortrait,new Vector2(625,-248),new Vector2(490,620),true);
-            var rounded = MakeBattleShape(72, 22f, true);
-            Color brass = new Color(.65f,.49f,.31f);
-            Color paperInk = new Color(.22f,.16f,.23f);
-            dialoguePanel = DialogueSurface("Visual novel dialogue",root,new Vector2(0,-382),
-                new Vector2(1800,266),brass,rounded).gameObject;
-            DialogueSurface("Parchment",dialoguePanel.transform,Vector2.zero,
-                new Vector2(1794,260),new Color(.98f,.95f,.88f,.99f),rounded);
-            Panel("Divider",dialoguePanel.transform,new Vector2(0,-65),new Vector2(1650,2),
-                new Color(.65f,.49f,.31f,.33f));
-            var namePlate = DialogueSurface("Speaker plate",dialoguePanel.transform,new Vector2(-700,120),
-                new Vector2(304,66),brass,rounded);
-            DialogueSurface("Speaker plate inset",namePlate,Vector2.zero,new Vector2(298,60),
-                new Color(.27f,.19f,.31f),rounded);
-            speakerText = Label("Speaker",namePlate,"제자",Vector2.zero,new Vector2(272,50),29,new Color(1f,.93f,.80f));
-            dialogueText = Label("Dialogue",dialoguePanel.transform,"",new Vector2(0,15),new Vector2(1630,141),32,paperInk);
-            dialogueText.alignment = TextAnchor.UpperLeft; dialogueText.lineSpacing = 1.25f;
-            advanceText = Label("Advance",dialoguePanel.transform,"클릭 / SPACE · 다음 대사  ▸",new Vector2(597,-96),new Vector2(470,36),21,paperInk);
+            leftPortrait = Picture("Dialogue apprentice",root,apprenticePortrait,new Vector2(-625,-302),new Vector2(368,465),true);
+            rightPortrait = Picture("Dialogue teacher",root,teacherPortrait,new Vector2(625,-302),new Vector2(490,620),true);
+            dialoguePanel = Panel("Visual novel dialogue",root,new Vector2(0,-409),new Vector2(1800,212),Color.clear).gameObject;
+            var namePlate = Panel("Speaker plate",dialoguePanel.transform,new Vector2(-696,102),new Vector2(312,60),Color.clear);
+            speakerText = Label("Speaker",namePlate,"제자",Vector2.zero,new Vector2(236,44),28,new Color(1f,.93f,.80f));
+            dialogueText = Label("Dialogue",dialoguePanel.transform,"",new Vector2(0,15),new Vector2(1620,118),30,new Color(.22f,.16f,.23f));
+            dialogueText.alignment = TextAnchor.UpperLeft; dialogueText.lineSpacing = 1.22f;
+            advanceText = Label("Advance",dialoguePanel.transform,"클릭 / SPACE · 다음 대사  ▸",new Vector2(592,-80),new Vector2(470,34),20,new Color(.36f,.27f,.34f));
             advanceText.alignment = TextAnchor.MiddleRight;
             puzzlePanel = Panel("Addition puzzle",root,new Vector2(0,20),new Vector2(930,490),new Color(.96f,.92f,.83f,.99f)).gameObject;
             Label("Puzzle title",puzzlePanel.transform,"마법 서식  ·  기초 덧셈",new Vector2(0,177),new Vector2(850,60),30,ink);
@@ -662,6 +664,118 @@ namespace GamePrototype.Tutorial
             fade = Panel("Transition fade",root,Vector2.zero,new Vector2(1920,1080),Color.clear).GetComponent<Image>(); fade.raycastTarget=false;
             if (FindFirstObjectByType<EventSystem>() == null) new GameObject("EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));
             ConfigureExploration();
+        }
+
+        void StyleVisualNovelDialogue()
+        {
+            if (dialoguePanel == null) return;
+
+            var box = (RectTransform)dialoguePanel.transform;
+            box.anchoredPosition = new Vector2(0f, -409f);
+            box.sizeDelta = new Vector2(1800f, 212f);
+            var boxImage = box.GetComponent<Image>();
+            if (boxImage != null)
+            {
+                boxImage.sprite = null;
+                boxImage.color = Color.clear;
+                boxImage.raycastTarget = true;
+            }
+
+            if (leftPortrait != null) leftPortrait.rectTransform.anchoredPosition = new Vector2(-625f, -302f);
+            if (rightPortrait != null) rightPortrait.rectTransform.anchoredPosition = new Vector2(625f, -302f);
+
+            var namePlate = (RectTransform)speakerText.transform.parent;
+            foreach (Transform child in box)
+                if (child != namePlate && child != dialogueText.transform && child != advanceText.transform)
+                    Destroy(child.gameObject);
+            foreach (Transform child in namePlate)
+                if (child != speakerText.transform)
+                    Destroy(child.gameObject);
+
+            var rounded = MakeBattleShape(72, 22f, true);
+            var hairline = MakeDialogueOutline(72, 18f, 2.2f);
+            Color brass = new Color(.65f, .49f, .31f);
+            Color paperFill = new Color(.98f, .95f, .88f, .99f);
+            Color paperInk = new Color(.22f, .16f, .23f);
+
+            DialogueSurface("Dialogue shadow", box, new Vector2(0f, -6f), new Vector2(1812f, 224f),
+                new Color(.08f, .05f, .10f, .28f), rounded);
+            DialogueSurface("Brass frame", box, Vector2.zero, new Vector2(1800f, 212f), brass, rounded);
+            DialogueSurface("Parchment", box, Vector2.zero, new Vector2(1790f, 202f), paperFill, rounded);
+            DialogueSurface("Inner filigree", box, Vector2.zero, new Vector2(1764f, 176f),
+                new Color(.72f, .56f, .35f, .48f), hairline);
+
+            foreach (float x in new[] { -864f, 864f })
+            foreach (float y in new[] { -72f, 72f })
+                Label("Corner filigree", box, "◇", new Vector2(x, y), new Vector2(26f, 26f),
+                    18, new Color(.69f, .52f, .31f, .82f));
+
+            var divider = Panel("Divider", box, new Vector2(0f, -56f), new Vector2(1640f, 2f),
+                new Color(.65f, .49f, .31f, .36f));
+            divider.GetComponent<Image>().raycastTarget = false;
+            Label("Divider ornament", box, "◇", new Vector2(0f, -56f), new Vector2(24f, 24f),
+                15, new Color(.65f, .49f, .31f, .78f));
+
+            namePlate.anchoredPosition = new Vector2(-696f, 102f);
+            namePlate.sizeDelta = new Vector2(312f, 60f);
+            var plateImage = namePlate.GetComponent<Image>();
+            if (plateImage != null)
+            {
+                plateImage.sprite = rounded;
+                plateImage.type = Image.Type.Sliced;
+                plateImage.color = brass;
+                plateImage.raycastTarget = false;
+            }
+            DialogueSurface("Speaker plate inset", namePlate, Vector2.zero, new Vector2(304f, 52f),
+                new Color(.27f, .19f, .31f), rounded);
+            DialogueSurface("Speaker plate trim", namePlate, Vector2.zero, new Vector2(294f, 42f),
+                new Color(.88f, .73f, .49f, .50f), hairline);
+            foreach (float side in new[] { -1f, 1f })
+                Label("Speaker plate ornament", namePlate, "◇", new Vector2(side * 128f, 0f),
+                    new Vector2(20f, 20f), 13, new Color(.92f, .79f, .56f, .85f));
+
+            speakerText.rectTransform.anchoredPosition = Vector2.zero;
+            speakerText.rectTransform.sizeDelta = new Vector2(236f, 44f);
+            speakerText.fontSize = 28;
+            speakerText.color = new Color(1f, .93f, .80f);
+            speakerText.alignment = TextAnchor.MiddleCenter;
+            speakerText.transform.SetAsLastSibling();
+
+            dialogueText.rectTransform.anchoredPosition = new Vector2(0f, 15f);
+            dialogueText.rectTransform.sizeDelta = new Vector2(1620f, 118f);
+            dialogueText.fontSize = 30;
+            dialogueText.lineSpacing = 1.22f;
+            dialogueText.color = paperInk;
+            dialogueText.alignment = TextAnchor.UpperLeft;
+            dialogueText.transform.SetAsLastSibling();
+
+            advanceText.rectTransform.anchoredPosition = new Vector2(592f, -80f);
+            advanceText.rectTransform.sizeDelta = new Vector2(470f, 34f);
+            advanceText.fontSize = 20;
+            advanceText.color = new Color(.36f, .27f, .34f);
+            advanceText.alignment = TextAnchor.MiddleRight;
+            advanceText.transform.SetAsLastSibling();
+            namePlate.SetAsLastSibling();
+        }
+
+        static Sprite MakeDialogueOutline(int size, float radius, float thickness)
+        {
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var pixels = new Color32[size * size];
+            float center = (size - 1) * .5f;
+            float flat = size * .5f - radius;
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                var corner = new Vector2(Mathf.Max(0, Mathf.Abs(x - center) - flat), Mathf.Max(0, Mathf.Abs(y - center) - flat));
+                float distance = corner.magnitude - radius;
+                float outer = Mathf.Clamp01(.25f - distance);
+                float inner = Mathf.Clamp01(distance + thickness + .25f);
+                pixels[y * size + x] = new Color(1f, 1f, 1f, outer * inner);
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * .5f, 100, 0, SpriteMeshType.FullRect, Vector4.one * 23);
         }
 
         RectTransform DialogueSurface(string name, Transform parent, Vector2 position, Vector2 size, Color color, Sprite shape)
@@ -708,7 +822,7 @@ namespace GamePrototype.Tutorial
                     label.rectTransform.sizeDelta = new Vector2(980,38);
                     var panel = (RectTransform)label.transform.parent;
                     panel.sizeDelta = new Vector2(1000,42);
-                    panel.anchoredPosition = new Vector2(-430,-510);
+                    panel.anchoredPosition = new Vector2(-430,-440);
                 }
         }
 

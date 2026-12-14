@@ -482,19 +482,26 @@ namespace GamePrototype.Tutorial
         {
             if (battleSpeech == null)
             {
-                var card = BattleFrame("Monster speech bubble", battleLayout, position, new Vector2(510, 126),
+                var card = BattleFrame("Monster speech bubble", battleLayout, position, new Vector2(660, 150),
                     new Color(.54f, .43f, .66f), new Color(.98f, .95f, .89f, .98f));
-                battleSpeechPointer = Panel("Speech pointer", card, new Vector2(-252, -33), new Vector2(20, 20),
+                battleSpeechPointer = Panel("Speech pointer", card, new Vector2(-322, -48), new Vector2(20, 20),
                     new Color(.98f, .95f, .89f));
                 battleSpeechPointer.localRotation = Quaternion.Euler(0, 0, 45);
                 foreach (var graphic in card.GetComponentsInChildren<Graphic>()) graphic.raycastTarget = false;
-                battleSpeechText = Label("Spoken line", card, "", Vector2.zero, new Vector2(452, 90), 25, BattleInk);
+                battleSpeechText = Label("Spoken line", card, "", Vector2.zero, new Vector2(600, 112), 24, BattleInk);
+                battleSpeechText.alignment = TextAnchor.MiddleCenter;
                 battleSpeech = card.gameObject.AddComponent<CanvasGroup>();
                 battleSpeech.blocksRaycasts = false;
             }
             battleSpeechText.text = line;
+            float textWidth = 600f;
+            float textHeight = Mathf.Clamp(battleSpeechText.GetPreferredValues(line, textWidth, 1000f).y, 48f, 210f);
+            float cardHeight = textHeight + 38f;
+            var cardRect = (RectTransform)battleSpeech.transform;
+            cardRect.sizeDelta = new Vector2(660f, cardHeight);
+            battleSpeechText.rectTransform.sizeDelta = new Vector2(textWidth, textHeight);
             battleSpeechText.color = line.StartsWith("(") ? new Color(.35f, .30f, .45f) : BattleInk;
-            battleSpeechPointer.anchoredPosition = new Vector2(position.x < 0 ? 252f : -252f, -33f);
+            battleSpeechPointer.anchoredPosition = new Vector2(position.x < 0 ? 322f : -322f, -cardHeight * .5f + 12f);
             ((RectTransform)battleSpeech.transform).anchoredPosition = position;
             battleSpeech.transform.SetAsLastSibling();
             battleSpeechSource = source;
@@ -609,6 +616,13 @@ namespace GamePrototype.Tutorial
         int ChooseVerticalGap(int width, int previous)
         {
             int last = 9 - width;
+            // Room 4 should make the player cross the arena instead of letting
+            // the safe gap follow the star's current position.
+            if (room == 4)
+            {
+                int edge = previous <= 0 ? last : 0;
+                return edge;
+            }
             float center = 4f - (width - 1) * .5f;
             float x = battleStar.anchoredPosition.x / (GuardBattle ? ChaosArenaScale.x : 1f);
             int nearest = Mathf.Clamp(Mathf.RoundToInt(x / 196f + center), 0, last);
@@ -667,7 +681,7 @@ namespace GamePrototype.Tutorial
             battleMessage.text = "방향키로 별 이동";
         }
 
-        const float GuardSealRadius = 288f;
+        const float GuardSealRadius = 250f;
         static readonly float[] GuardFanHeights = { -130f, 0f, 130f };
 
         Vector2 GuardFanOrigin(float height)
@@ -847,7 +861,7 @@ namespace GamePrototype.Tutorial
             float warningOpacity = .60f + .40f * Mathf.PingPong((elapsed - waveStart) * 3.2f, 1f);
             foreach (var warning in laneWarnings) warning.alpha = warningOpacity;
             float warningSeconds = ChaosBattle ? (finalFrenzy ? .53f : .65f) :
-                room == 8 ? .66f : room == 7 ? .71f : GuardBattle ? .69f : .77f;
+                room == 8 ? .66f : room == 7 ? .71f : GuardBattle ? 1f : .77f;
             if ((ChaosBattle || GuardBattle ? battleAge - chaosWarningStarted : elapsed - waveStart) >= warningSeconds)
             {
                 FireBattleWave();
@@ -933,7 +947,8 @@ namespace GamePrototype.Tutorial
 
         void ShowBattleResult(bool victory)
         {
-            Sound(victory ? "Victory" : "Defeat", .77f);
+            if (!victory || !GuardBattle)
+                Sound(victory ? "Victory" : "Defeat", .77f);
             HideBattleSpeech();
             ClearBattleHazards();
             SetBattlePhase(victory ? BattlePhase.Victory : BattlePhase.Defeat,

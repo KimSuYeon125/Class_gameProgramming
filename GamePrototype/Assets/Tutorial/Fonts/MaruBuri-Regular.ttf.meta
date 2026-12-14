@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c380e472220789641bb0bc15d3ad73a4
+guid: 44eeedceda23684498751c2380ac1e71
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Malgun Gothic
+  - MaruBuri
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

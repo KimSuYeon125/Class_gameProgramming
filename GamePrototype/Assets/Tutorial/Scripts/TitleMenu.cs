@@ -7,6 +7,7 @@ namespace GamePrototype.Tutorial
     public sealed partial class TutorialController
     {
         RectTransform titleScreen, titleSettings, titleMenu;
+        RectTransform gameplaySettings;
         Button titleStart;
         float titleMusicVolume, titleEffectsVolume;
 
@@ -103,7 +104,8 @@ namespace GamePrototype.Tutorial
                     PlayerPrefs.SetInt("FullScreen", selected);
                     fullscreen.GetComponentInChildren<Text>().text = selected == 1 ? "전체 화면 켜짐" : "전체 화면 꺼짐";
                 });
-                MenuButton(titleSettings, "돌아가기", -229f, CloseTitleSettings);
+                MenuButton(titleSettings, "게임 종료", -205f, QuitFromTitle);
+                MenuButton(titleSettings, "돌아가기", -291f, CloseTitleSettings);
             }
             titleSettings.gameObject.SetActive(true);
             EventSystem.current?.SetSelectedGameObject(titleSettings.GetComponentInChildren<Slider>().gameObject);
@@ -111,9 +113,10 @@ namespace GamePrototype.Tutorial
 
         void BuildVolumeSlider(string caption, float y, float initial, UnityEngine.Events.UnityAction<float> change)
         {
+            RectTransform settingsRoot = titleSettings != null && titleSettings.gameObject.activeSelf ? titleSettings : gameplaySettings;
             Color ivory = new Color(1f, .93f, .78f);
-            Label(caption, titleSettings, caption, new Vector2(-159f, y + 39f), new Vector2(110f, 34f), 25, ivory);
-            var sliderRect = Panel(caption + " slider", titleSettings, new Vector2(0f, y), new Vector2(430f, 36f), Color.clear);
+            Label(caption, settingsRoot, caption, new Vector2(-159f, y + 39f), new Vector2(110f, 34f), 25, ivory);
+            var sliderRect = Panel(caption + " slider", settingsRoot, new Vector2(0f, y), new Vector2(430f, 36f), Color.clear);
             sliderRect.GetComponent<Image>().raycastTarget = false;
             var track = Panel("Track", sliderRect, Vector2.zero, Vector2.zero, new Color(.43f, .33f, .33f));
             SetIntroBounds(track, new Vector2(0f, .34f), new Vector2(1f, .66f));
@@ -125,7 +128,7 @@ namespace GamePrototype.Tutorial
             slider.handleRect = handle;
             slider.targetGraphic = handle.GetComponent<Image>();
             slider.SetValueWithoutNotify(initial);
-            var percent = Label("Percentage", titleSettings, "", new Vector2(168f, y + 39f), new Vector2(102f, 34f), 22, ivory);
+            var percent = Label("Percentage", settingsRoot, "", new Vector2(168f, y + 39f), new Vector2(102f, 34f), 22, ivory);
             percent.text = Mathf.RoundToInt(initial * 100f) + "%";
             slider.onValueChanged.AddListener(value =>
             {
@@ -151,6 +154,48 @@ namespace GamePrototype.Tutorial
 #else
             Application.Quit();
 #endif
+        }
+
+        void ShowGameplaySettings()
+        {
+            if (gameplaySettings == null)
+            {
+                gameplaySettings = Panel("Gameplay settings", fade.transform.parent, Vector2.zero, Vector2.zero,
+                    new Color(.13f, .085f, .11f, .97f));
+                SetIntroBounds(gameplaySettings, new Vector2(.5f, .5f), new Vector2(.5f, .5f));
+                gameplaySettings.sizeDelta = new Vector2(750f, 640f);
+                Label("Heading", gameplaySettings, "설정", new Vector2(0f, 235f), new Vector2(460f, 75f), 55, Color.white);
+                BuildVolumeSlider("배경음", 127f, Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", 1f)), value =>
+                {
+                    titleMusicVolume = value;
+                    PlayerPrefs.SetFloat("MusicVolume", value);
+                });
+                BuildVolumeSlider("효과음", 11f, Mathf.Clamp01(PlayerPrefs.GetFloat("EffectsVolume", 1f)), value =>
+                {
+                    titleEffectsVolume = value;
+                    PlayerPrefs.SetFloat("EffectsVolume", value);
+                });
+                var fullscreen = MenuButton(gameplaySettings, Screen.fullScreen ? "전체 화면 켜짐" : "전체 화면 꺼짐", -117f, () => { });
+                fullscreen.onClick.AddListener(() =>
+                {
+                    Screen.fullScreen = !Screen.fullScreen;
+                    PlayerPrefs.SetInt("FullScreen", Screen.fullScreen ? 1 : 0);
+                    fullscreen.GetComponentInChildren<Text>().text = Screen.fullScreen ? "전체 화면 켜짐" : "전체 화면 꺼짐";
+                });
+                MenuButton(gameplaySettings, "게임 종료", -205f, QuitFromTitle);
+                MenuButton(gameplaySettings, "돌아가기", -291f, CloseGameplaySettings);
+            }
+            gameplaySettings.gameObject.SetActive(true);
+            gameplaySettings.SetAsLastSibling();
+            Time.timeScale = 0f;
+        }
+
+        void CloseGameplaySettings()
+        {
+            PlayerPrefs.Save();
+            gameplaySettings.gameObject.SetActive(false);
+            Time.timeScale = 1f;
+            Sound("Advance");
         }
     }
 }

@@ -49,7 +49,7 @@ namespace GamePrototype.Tutorial.Editor
                 controller.bookClosed=Sprite("BookClosed"); controller.bookOpen=Sprite("BookOpen");
                 controller.entranceDoor=Sprite("Door"); controller.monument=Sprite("Monument");
                 controller.numberBubble=Sprite("NumberBubble");
-                controller.koreanFont=AssetDatabase.LoadAssetAtPath<Font>("Assets/Tutorial/Fonts/Malgun.ttf");
+                controller.koreanFont=AssetDatabase.LoadAssetAtPath<Font>("Assets/Tutorial/Fonts/MaruBuri-Regular.ttf");
                 controller.BuildVisuals();
                 EditorUtility.SetDirty(controller);
                 EditorSceneManager.SaveScene(scene,ScenePath);
