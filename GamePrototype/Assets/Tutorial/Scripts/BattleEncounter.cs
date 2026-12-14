@@ -490,15 +490,17 @@ namespace GamePrototype.Tutorial
                 foreach (var graphic in card.GetComponentsInChildren<Graphic>()) graphic.raycastTarget = false;
                 battleSpeechText = Label("Spoken line", card, "", Vector2.zero, new Vector2(600, 112), 24, BattleInk);
                 battleSpeechText.alignment = TextAnchor.MiddleCenter;
+                battleSpeechText.horizontalOverflow = HorizontalWrapMode.Wrap;
+                battleSpeechText.verticalOverflow = VerticalWrapMode.Overflow;
                 battleSpeech = card.gameObject.AddComponent<CanvasGroup>();
                 battleSpeech.blocksRaycasts = false;
             }
             battleSpeechText.text = line;
             float textWidth = 600f;
             var textSettings = battleSpeechText.GetGenerationSettings(new Vector2(textWidth, 1000f));
-            float textHeight = Mathf.Clamp(
-                battleSpeechText.cachedTextGeneratorForLayout.GetPreferredHeight(line, textSettings),
-                48f, 210f);
+            float preferredHeight = battleSpeechText.cachedTextGeneratorForLayout.GetPreferredHeight(line, textSettings);
+            float estimatedHeight = Mathf.Ceil(line.Length / 26f) * 31f + 8f;
+            float textHeight = Mathf.Clamp(Mathf.Max(preferredHeight, estimatedHeight), 48f, 240f);
             float cardHeight = textHeight + 38f;
             var cardRect = (RectTransform)battleSpeech.transform;
             cardRect.sizeDelta = new Vector2(660f, cardHeight);
