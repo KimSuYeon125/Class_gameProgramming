@@ -496,21 +496,23 @@ namespace GamePrototype.Tutorial
                 battleSpeech.blocksRaycasts = false;
             }
             battleSpeechText.text = line;
-            float textWidth = 600f;
             int explicitLines = line.Split('\n').Length;
             int wrappedLines = Mathf.Max(1, Mathf.CeilToInt(line.Length / 26f));
             float estimatedHeight = Mathf.Max(explicitLines, wrappedLines) * 31f + 8f;
             float textHeight = Mathf.Clamp(estimatedHeight, 48f, 240f);
+            float bubbleWidth = Mathf.Clamp(300f + Mathf.Min(line.Length, 34) * 10f, 360f, 660f);
+            float textWidth = bubbleWidth - 60f;
             float cardHeight = textHeight + 38f;
             var cardRect = (RectTransform)battleSpeech.transform;
-            cardRect.sizeDelta = new Vector2(660f, cardHeight);
+            cardRect.sizeDelta = new Vector2(bubbleWidth, cardHeight);
             var borderRect = cardRect.Find("Iridescent outline") as RectTransform;
             if (borderRect != null) borderRect.sizeDelta = cardRect.sizeDelta;
             var surfaceRect = cardRect.Find("Paper surface") as RectTransform;
             if (surfaceRect != null) surfaceRect.sizeDelta = cardRect.sizeDelta - Vector2.one * 8f;
             battleSpeechText.rectTransform.sizeDelta = new Vector2(textWidth, textHeight);
             battleSpeechText.color = line.StartsWith("(") ? new Color(.35f, .30f, .45f) : BattleInk;
-            battleSpeechPointer.anchoredPosition = new Vector2(position.x < 0 ? 322f : -322f, -cardHeight * .5f + 12f);
+            battleSpeechPointer.anchoredPosition = new Vector2(position.x < 0 ? bubbleWidth * .5f - 8f : -bubbleWidth * .5f + 8f,
+                -cardHeight * .5f + 12f);
             ((RectTransform)battleSpeech.transform).anchoredPosition = position;
             battleSpeech.transform.SetAsLastSibling();
             battleSpeechSource = source;
