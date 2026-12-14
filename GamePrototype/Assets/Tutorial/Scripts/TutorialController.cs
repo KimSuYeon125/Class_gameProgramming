@@ -637,8 +637,8 @@ namespace GamePrototype.Tutorial
             var top = Panel("Header",root,new Vector2(0,477),new Vector2(1800,80),new Color(.10f,.13f,.20f,.90f));
             Label("Chapter",top,"프롤로그  ·  마법 도서관",new Vector2(-600,0),new Vector2(530,65),28,new Color(.94f,.84f,.64f));
             objectiveText = Label("Objective",top,"스승과 대화하기",new Vector2(280,0),new Vector2(1040,65),25,Color.white);
-            var controls = Panel("Controls",root,new Vector2(-430,-440),new Vector2(1000,42),new Color(.10f,.13f,.20f,.85f));
-            Label("Controls text",controls,"방향키 이동  ·  Shift + ← → 달리기  ·  F 조사  ·  I 가방  ·  SPACE / 클릭 대화",Vector2.zero,new Vector2(980,38),20,Color.white);
+            var controls = Panel("Controls",root,new Vector2(-430,-440),new Vector2(1120,42),new Color(.10f,.13f,.20f,.85f));
+            Label("Controls text",controls,"방향키 이동  ·  Shift + ← → 달리기  ·  F 조사  ·  I 가방  ·  ESC 설정  ·  SPACE / 클릭 대화",Vector2.zero,new Vector2(1100,38),20,Color.white);
             interactionText = Label("Interaction prompt",root,"[F] 조사하기",new Vector2(0,-180),new Vector2(750,64),30,Color.white);
             interactionText.GetComponent<Outline>().effectColor = new Color(0,0,0,.9f);
             interactionText.gameObject.SetActive(false);
@@ -647,9 +647,9 @@ namespace GamePrototype.Tutorial
             dialoguePanel = Panel("Visual novel dialogue",root,new Vector2(0,-409),new Vector2(1800,212),Color.clear).gameObject;
             var namePlate = Panel("Speaker plate",dialoguePanel.transform,new Vector2(-696,102),new Vector2(312,60),Color.clear);
             speakerText = Label("Speaker",namePlate,"제자",Vector2.zero,new Vector2(236,44),28,new Color(1f,.93f,.80f));
-            dialogueText = Label("Dialogue",dialoguePanel.transform,"",new Vector2(0,15),new Vector2(1620,118),30,new Color(.22f,.16f,.23f));
+            dialogueText = Label("Dialogue",dialoguePanel.transform,"",new Vector2(0,5),new Vector2(1620,118),30,new Color(.22f,.16f,.23f));
             dialogueText.alignment = TextAnchor.UpperLeft; dialogueText.lineSpacing = 1.22f;
-            advanceText = Label("Advance",dialoguePanel.transform,"클릭 / SPACE · 다음 대사  ▸",new Vector2(592,-80),new Vector2(470,34),20,new Color(.36f,.27f,.34f));
+            advanceText = Label("Advance",dialoguePanel.transform,"클릭 / SPACE · 다음 대사  ▸",new Vector2(592,-70),new Vector2(470,34),20,new Color(.36f,.27f,.34f));
             advanceText.alignment = TextAnchor.MiddleRight;
             puzzlePanel = Panel("Addition puzzle",root,new Vector2(0,20),new Vector2(930,490),new Color(.96f,.92f,.83f,.99f)).gameObject;
             Label("Puzzle title",puzzlePanel.transform,"마법 서식  ·  기초 덧셈",new Vector2(0,177),new Vector2(850,60),30,ink);
@@ -710,12 +710,6 @@ namespace GamePrototype.Tutorial
                 Label("Corner filigree", box, "◇", new Vector2(x, y), new Vector2(26f, 26f),
                     18, new Color(.69f, .52f, .31f, .82f));
 
-            var divider = Panel("Divider", box, new Vector2(0f, -56f), new Vector2(1640f, 2f),
-                new Color(.65f, .49f, .31f, .36f));
-            divider.GetComponent<Image>().raycastTarget = false;
-            Label("Divider ornament", box, "◇", new Vector2(0f, -56f), new Vector2(24f, 24f),
-                15, new Color(.65f, .49f, .31f, .78f));
-
             namePlate.anchoredPosition = new Vector2(-696f, 102f);
             namePlate.sizeDelta = new Vector2(312f, 60f);
             var plateImage = namePlate.GetComponent<Image>();
@@ -741,7 +735,7 @@ namespace GamePrototype.Tutorial
             speakerText.alignment = TextAnchor.MiddleCenter;
             speakerText.transform.SetAsLastSibling();
 
-            dialogueText.rectTransform.anchoredPosition = new Vector2(0f, 15f);
+            dialogueText.rectTransform.anchoredPosition = new Vector2(0f, 5f);
             dialogueText.rectTransform.sizeDelta = new Vector2(1620f, 118f);
             dialogueText.fontSize = 30;
             dialogueText.lineSpacing = 1.22f;
@@ -749,7 +743,7 @@ namespace GamePrototype.Tutorial
             dialogueText.alignment = TextAnchor.UpperLeft;
             dialogueText.transform.SetAsLastSibling();
 
-            advanceText.rectTransform.anchoredPosition = new Vector2(592f, -80f);
+            advanceText.rectTransform.anchoredPosition = new Vector2(592f, -70f);
             advanceText.rectTransform.sizeDelta = new Vector2(470f, 34f);
             advanceText.fontSize = 20;
             advanceText.color = new Color(.36f, .27f, .34f);
@@ -817,11 +811,11 @@ namespace GamePrototype.Tutorial
             foreach (var label in GetComponentsInChildren<Text>(true))
                 if (label.name == "Controls text")
                 {
-                    label.text = "방향키 이동  ·  Shift + ← → 달리기  ·  F 조사  ·  I 가방  ·  SPACE / 클릭 대화";
+                    label.text = "방향키 이동  ·  Shift + ← → 달리기  ·  F 조사  ·  I 가방  ·  ESC 설정  ·  SPACE / 클릭 대화";
                     label.fontSize = 20;
-                    label.rectTransform.sizeDelta = new Vector2(980,38);
+                    label.rectTransform.sizeDelta = new Vector2(1100,38);
                     var panel = (RectTransform)label.transform.parent;
-                    panel.sizeDelta = new Vector2(1000,42);
+                    panel.sizeDelta = new Vector2(1120,42);
                     panel.anchoredPosition = new Vector2(-430,-440);
                 }
         }

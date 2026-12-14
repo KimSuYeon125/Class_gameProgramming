@@ -502,6 +502,10 @@ namespace GamePrototype.Tutorial
             float cardHeight = textHeight + 38f;
             var cardRect = (RectTransform)battleSpeech.transform;
             cardRect.sizeDelta = new Vector2(660f, cardHeight);
+            var borderRect = cardRect.Find("Iridescent outline") as RectTransform;
+            if (borderRect != null) borderRect.sizeDelta = cardRect.sizeDelta;
+            var surfaceRect = cardRect.Find("Paper surface") as RectTransform;
+            if (surfaceRect != null) surfaceRect.sizeDelta = cardRect.sizeDelta - Vector2.one * 8f;
             battleSpeechText.rectTransform.sizeDelta = new Vector2(textWidth, textHeight);
             battleSpeechText.color = line.StartsWith("(") ? new Color(.35f, .30f, .45f) : BattleInk;
             battleSpeechPointer.anchoredPosition = new Vector2(position.x < 0 ? 322f : -322f, -cardHeight * .5f + 12f);

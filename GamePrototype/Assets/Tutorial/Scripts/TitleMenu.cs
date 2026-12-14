@@ -82,7 +82,7 @@ namespace GamePrototype.Tutorial
             titleMenu.gameObject.SetActive(false);
             if (titleSettings == null)
             {
-                titleSettings = Panel("Settings", titleScreen, new Vector2(-465f, 0f), new Vector2(750f, 640f),
+                titleSettings = Panel("Settings", titleScreen, new Vector2(-465f, 0f), new Vector2(750f, 700f),
                     new Color(.13f, .085f, .11f, .94f));
                 Label("Heading", titleSettings, "설정", new Vector2(0f, 235f), new Vector2(460f, 75f), 55, Color.white);
                 BuildVolumeSlider("배경음", 127f, titleMusicVolume, value =>
@@ -163,7 +163,7 @@ namespace GamePrototype.Tutorial
                 gameplaySettings = Panel("Gameplay settings", fade.transform.parent, Vector2.zero, Vector2.zero,
                     new Color(.13f, .085f, .11f, .97f));
                 SetIntroBounds(gameplaySettings, new Vector2(.5f, .5f), new Vector2(.5f, .5f));
-                gameplaySettings.sizeDelta = new Vector2(750f, 640f);
+                gameplaySettings.sizeDelta = new Vector2(750f, 700f);
                 Label("Heading", gameplaySettings, "설정", new Vector2(0f, 235f), new Vector2(460f, 75f), 55, Color.white);
                 BuildVolumeSlider("배경음", 127f, Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", 1f)), value =>
                 {
